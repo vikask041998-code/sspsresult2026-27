@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SH SWAROOP PUBLIC SR SEC SCHOOL BAGAR - Result Portal 2026-2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .font-crest {
+      font-family: 'Cinzel', serif;
+    }
+    /* Ornamental Double Border for Official Marksheet */
+    .marksheet-frame {
+      border: 3px solid #1e3a8a;
+      box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 5px #d97706;
+      background-color: #ffffff;
+      position: relative;
+    }
+    .watermark-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.055;
+      z-index: 0;
+    }
+    /* Print Optimization for Single A4 Page */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .marksheet-frame {
+        box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 4px #d97706 !important;
+        border: 2.5px solid #1e3a8a !important;
+        border-radius: 8px !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Portal Navigation Header (Hidden on Print) -->
+  <header class="no-print bg-gradient-to-r from-[#0f172a] via-[#1e3a8a] to-[#172554] text-white shadow-lg border-b-4 border-[#d97706]">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 text-center md:text-left">
+        <div class="w-14 h-14 md:w-16 md:h-16 rounded-full bg-white p-1 shadow-md border-2 border-[#d97706] flex-shrink-0 overflow-hidden flex items-center justify-center">
+          <img
+            src="https://drive.google.com/thumbnail?id=1dwtI_e55ftzIoMvjwNcfKc70KKwUG-cB&sz=w400"
+            alt="SH Swaroop Public Sr Sec School Logo"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.onerror=null; this.parentElement.innerHTML='<svg class=\'w-10 h-10 text-[#1e3a8a]\' viewBox=\'0 0 24 24\' fill=\'currentColor\'><path d=\'M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.5 6 12 2.5 19.5 6 12 9.5zm-7 4.2v4.8c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-4.8l-7 3.5-7-3.5z\'/></svg>';"
+          />
+        </div>
+        <div>
+          <h1 class="font-crest text-lg sm:text-xl md:text-2xl font-bold tracking-wide text-white leading-tight">
+            SH SWAROOP PUBLIC SR SEC SCHOOL BAGAR
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-300 font-medium">
+            Official Examination Result & Progress Card Portal • Session 2026 - 2027
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Action Print Button -->
+      <div class="flex items-center gap-2.5">
+        <button
+          onclick="window.print()"
+          class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 text-sm cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0h12v4H6v-4z" />
+          </svg>
+          Print Marksheet (A4)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Portal Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 print-container">
+
+    <!-- Dashboard Stats & Class Toppers Strip (Hidden on Print) -->
+    <section class="no-print mb-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Students</p>
+          <p id="statTotal" class="text-2xl font-extrabold text-[#1e3a8a] mt-0.5">101</p>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-blue-50 text-[#1e3a8a] flex items-center justify-center font-bold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pass / Absent-Fail</p>
+          <p class="text-xl font-extrabold mt-0.5">
+            <span id="statPass" class="text-emerald-600">84</span>
+            <span class="text-slate-300 mx-1">/</span>
+            <span id="statFail" class="text-rose-600">17</span>
+          </p>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm col-span-2 flex flex-col justify-center">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1">
+            <span>🏆</span> Quick Jump to Class Toppers
+          </span>
+          <span class="text-[11px] text-slate-400">Click to view card</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="topperChips">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Control Panel (Hidden on Print) -->
+    <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+        <!-- Class Filter -->
+        <div class="lg:col-span-3">
+          <label for="classFilter" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            1. Select Class & Section
+          </label>
+          <select
+            id="classFilter"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#1e3a8a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
+          >
+            <option value="ALL">All Classes (101 Students)</option>
+            <option value="Nursery - A">Nursery - A (24 Students)</option>
+            <option value="LKG-A">LKG - A (42 Students)</option>
+            <option value="LKG-B">LKG - B (1 Student)</option>
+            <option value="UKG - A">UKG - A (34 Students)</option>
+          </select>
+        </div>
+
+        <!-- Quick Search Input -->
+        <div class="lg:col-span-4">
+          <label for="searchInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            2. Search Name / Roll No / Adm No
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="e.g. Mansi, Kavya, 5643, Roll 1..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-8 py-2.5 text-sm font-medium text-slate-800 focus:border-[#1e3a8a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <button
+              id="clearSearchBtn"
+              title="Clear Search"
+              class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-700 text-xs font-bold px-1"
+            >✕</button>
+          </div>
+        </div>
+
+        <!-- Student Dropdown Selector -->
+        <div class="sm:col-span-2 lg:col-span-5">
+          <label for="studentSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            3. Select Student (<span id="filteredCountLabel">101</span> Found)
+          </label>
+          <select
+            id="studentSelect"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-[#1e3a8a] focus:border-[#1e3a8a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
+          ></select>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Bar: Prev / Next & Quick Print -->
+      <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button
+            id="prevStudentBtn"
+            class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1 cursor-pointer disabled:opacity-40"
+          >
+            ← Previous
+          </button>
+          <span id="recordPosition" class="text-xs font-semibold text-slate-500 px-2">Student 1 of 101</span>
+          <button
+            id="nextStudentBtn"
+            class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1 cursor-pointer disabled:opacity-40"
+          >
+            Next →
+          </button>
+        </div>
+
+        <button
+          onclick="window.print()"
+          class="bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-lg shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0h12v4H6v-4z" />
+          </svg>
+          Print This Progress Card
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- OFFICIAL A4 PRINT-READY MARKSHEET CARD                              -->
+    <!-- =================================================================== -->
+    <article id="marksheetCard" class="marksheet-frame rounded-xl p-4 sm:p-7 max-w-4xl mx-auto shadow-xl overflow-hidden">
+
+      <!-- Subtle Watermark Crest -->
+      <div class="watermark-bg">
+        <img
+          src="https://drive.google.com/thumbnail?id=1dwtI_e55ftzIoMvjwNcfKc70KKwUG-cB&sz=w400"
+          alt=""
+          class="w-80 h-80 object-contain"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
+      <div class="relative z-10">
+        <!-- School Letterhead Header -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-3.5 border-b-2 border-[#1e3a8a]">
+          <!-- Left Logo -->
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#d97706] p-1 bg-white shadow-sm flex-shrink-0 flex items-center justify-center overflow-hidden">
+            <img
+              src="https://drive.google.com/thumbnail?id=1dwtI_e55ftzIoMvjwNcfKc70KKwUG-cB&sz=w400"
+              alt="School Logo"
+              class="w-full h-full object-contain rounded-full"
+              onerror="this.onerror=null; this.parentElement.innerHTML='<svg class=\'w-14 h-14 text-[#1e3a8a]\' viewBox=\'0 0 24 24\' fill=\'currentColor\'><path d=\'M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.5 6 12 2.5 19.5 6 12 9.5zm-7 4.2v4.8c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-4.8l-7 3.5-7-3.5z\'/></svg>';"
+            />
+          </div>
+
+          <!-- Center School Details -->
+          <div class="text-center flex-1">
+            <div class="flex items-center justify-center gap-3 text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-0.5">
+              <span>Reg/Code: <strong class="text-[#1e3a8a]">151JJN-99-2000</strong></span>
+              <span>•</span>
+              <span>Ph: <strong class="text-[#1e3a8a]">9571865708</strong></span>
+            </div>
+            <h2 class="font-crest text-xl sm:text-2xl md:text-[26px] font-extrabold text-[#1e3a8a] tracking-wide leading-tight">
+              SH SWAROOP PUBLIC SR SEC SCHOOL BAGAR
+            </h2>
+            <p class="text-[11px] sm:text-xs font-semibold text-slate-700 mt-1">
+              PILANI, JAIPUR HIGHWAY, BAGAR, JHUNJHUNU, RAJASTHAN, 333023, India
+            </p>
+            <div class="mt-2 inline-block bg-gradient-to-r from-[#1e3a8a] via-[#1d4ed8] to-[#1e3a8a] text-white px-5 py-1 rounded-full border border-[#d97706] shadow-sm">
+              <span class="text-xs sm:text-sm font-extrabold tracking-widest uppercase">
+                PROGRESS CARD • SESSION 2026 - 2027
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Spacer / School Emblem Seal for Visual Balance on Desktop -->
+          <div class="hidden sm:flex flex-col items-center justify-center w-20 text-center flex-shrink-0">
+            <div class="w-16 h-16 rounded-full border-2 border-dashed border-amber-500/70 flex flex-col items-center justify-center bg-amber-50/50 text-[#1e3a8a]">
+              <span class="text-[9px] font-extrabold uppercase tracking-tighter leading-none">SESSION</span>
+              <span class="text-xs font-black text-amber-700 leading-tight">2026-27</span>
+              <span class="text-[8px] font-bold uppercase tracking-tighter leading-none">OFFICIAL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Profile Section -->
+        <div class="mt-3.5">
+          <div class="bg-[#1e3a8a] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-t-lg flex items-center justify-between">
+            <span>Student's Profile</span>
+            <span id="msClassBadge" class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded text-[11px] font-extrabold">CLASS: LKG-A</span>
+          </div>
+          <div class="border border-t-0 border-slate-300 rounded-b-lg bg-slate-50/70 p-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-[13px]">
+            <div class="flex border-b border-slate-200/80 pb-1">
+              <span class="w-32 font-bold text-slate-600">Student's Name</span>
+              <span class="font-extrabold text-[#1e3a8a] uppercase" id="msName">: —</span>
+            </div>
+            <div class="flex border-b border-slate-200/80 pb-1">
+              <span class="w-32 font-bold text-slate-600">Roll No.</span>
+              <span class="font-extrabold text-slate-900" id="msRoll">: —</span>
+            </div>
+            <div class="flex border-b border-slate-200/80 pb-1">
+              <span class="w-32 font-bold text-slate-600">Father's Name</span>
+              <span class="font-bold text-slate-900 uppercase" id="msFather">: —</span>
+            </div>
+            <div class="flex border-b border-slate-200/80 pb-1">
+              <span class="w-32 font-bold text-slate-600">Admission No.</span>
+              <span class="font-bold text-slate-900" id="msAdm">: —</span>
+            </div>
+            <div class="flex border-b border-slate-200/80 pb-1">
+              <span class="w-32 font-bold text-slate-600">Class & Section</span>
+              <span class="font-bold text-slate-900" id="msClass">: —</span>
+            </div>
+            <div class="flex border-b border-slate-200/80 pb-1">
+              <span class="w-32 font-bold text-slate-600">Date of Birth</span>
+              <span class="font-bold text-slate-900" id="msDob">: —</span>
+            </div>
+            <div class="flex sm:col-span-2 pt-0.5">
+              <span class="w-32 font-bold text-slate-600 flex-shrink-0">Address</span>
+              <span class="font-semibold text-slate-800 uppercase" id="msAddress">: —</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scholastic Performance Table -->
+        <div class="mt-3.5">
+          <div class="bg-[#1e3a8a] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-t-lg">
+            Academic Performance — Scholastic Area
+          </div>
+          <div class="overflow-x-auto border border-t-0 border-slate-300 rounded-b-lg">
+            <table class="w-full text-xs border-collapse text-center">
+              <thead id="marksTableHead">
+                <!-- Rendered dynamically for 3-Term (8 Subjects) or 2-Term (LKG-B Yashvi) -->
+              </thead>
+              <tbody id="marksTableBody" class="divide-y divide-slate-200 bg-white">
+                <!-- Subject rows injected here -->
+              </tbody>
+              <tfoot id="marksTableFoot" class="bg-blue-50/90 font-extrabold text-[#1e3a8a] border-t-2 border-[#1e3a8a]">
+                <!-- Grand total row injected here -->
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Overall Result Summary Cards -->
+        <div class="mt-3.5 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+          <div class="rounded-lg border border-slate-300 bg-slate-50 p-2">
+            <div class="text-[10px] font-bold uppercase text-slate-500">Over All Marks</div>
+            <div id="msTotalMarks" class="text-sm sm:text-base font-black text-[#1e3a8a] mt-0.5">681 / 720</div>
+          </div>
+          <div class="rounded-lg border border-slate-300 bg-slate-50 p-2">
+            <div class="text-[10px] font-bold uppercase text-slate-500">Percentage</div>
+            <div id="msPercentage" class="text-sm sm:text-base font-black text-slate-900 mt-0.5">94.58%</div>
+          </div>
+          <div class="rounded-lg border border-slate-300 bg-slate-50 p-2">
+            <div class="text-[10px] font-bold uppercase text-slate-500">Overall Grade</div>
+            <div id="msOverallGrade" class="text-sm sm:text-base font-black text-amber-700 mt-0.5">A+</div>
+          </div>
+          <div id="msResultBox" class="rounded-lg border border-emerald-300 bg-emerald-50 p-2">
+            <div class="text-[10px] font-bold uppercase text-slate-600">Final Result</div>
+            <div id="msResult" class="text-sm sm:text-base font-black text-emerald-700 uppercase mt-0.5">PASS</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 rounded-lg border border-slate-300 bg-slate-50 p-2">
+            <div class="text-[10px] font-bold uppercase text-slate-500">Performance</div>
+            <div id="msPerformance" class="text-xs sm:text-sm font-extrabold text-[#1e3a8a] mt-1">Excellent</div>
+          </div>
+        </div>
+
+        <!-- Co-Scholastic, Attendance & Grading Scale Reference -->
+        <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 text-[11px]">
+          <!-- Co-Scholastic & Discipline Box -->
+          <div class="sm:col-span-5 border border-slate-300 rounded-lg overflow-hidden">
+            <div class="bg-slate-100 px-2.5 py-1 font-bold text-[#1e3a8a] uppercase border-b border-slate-300">
+              Co-Scholastic & Attendance
+            </div>
+            <div class="p-2.5 space-y-1.5 bg-white">
+              <div class="flex justify-between">
+                <span class="font-semibold text-slate-600">Discipline & Conduct:</span>
+                <span id="msDiscipline" class="font-bold text-slate-900">Grade A+</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="font-semibold text-slate-600">Attendance (Aug / Tot. Days):</span>
+                <span class="font-bold text-slate-900">01 / 01</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="font-semibold text-slate-600">Session:</span>
+                <span class="font-bold text-slate-900">2026 - 2027</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subject Grade Range Table -->
+          <div class="sm:col-span-7 border border-slate-300 rounded-lg overflow-hidden">
+            <div class="bg-slate-100 px-2.5 py-1 font-bold text-[#1e3a8a] uppercase border-b border-slate-300">
+              Subject Grade Range Reference
+            </div>
+            <table class="w-full text-center border-collapse bg-white">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 font-bold">
+                  <th class="py-1 px-1 border-r border-slate-200">90% - 100%</th>
+                  <th class="py-1 px-1 border-r border-slate-200">75% - 89%</th>
+                  <th class="py-1 px-1 border-r border-slate-200">60% - 74%</th>
+                  <th class="py-1 px-1 border-r border-slate-200">45% - 59%</th>
+                  <th class="py-1 px-1 border-r border-slate-200">33% - 44%</th>
+                  <th class="py-1 px-1">Below 33%</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="font-extrabold text-[#1e3a8a]">
+                  <td class="py-1.5 border-r border-slate-200">A+</td>
+                  <td class="py-1.5 border-r border-slate-200">A</td>
+                  <td class="py-1.5 border-r border-slate-200">B+</td>
+                  <td class="py-1.5 border-r border-slate-200">B</td>
+                  <td class="py-1.5 border-r border-slate-200">C</td>
+                  <td class="py-1.5 text-rose-600">D</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Signatures Footer -->
+        <div class="mt-8 pt-4 border-t border-dashed border-slate-300 grid grid-cols-3 gap-4 text-center text-xs font-bold text-slate-700 items-end">
+          <div>
+            <div class="text-slate-900 font-semibold mb-1" id="msDate">14-12-2026</div>
+            <div class="border-t border-slate-400 pt-1 mx-3">Date of Issue</div>
+          </div>
+          <div>
+            <div class="h-6"></div>
+            <div class="border-t border-slate-400 pt-1 mx-3">Class Teacher Sign.</div>
+          </div>
+          <div>
+            <div class="h-6"></div>
+            <div class="border-t border-slate-400 pt-1 mx-3 text-[#1e3a8a]">Principal Sign. & Seal</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Subtle Portal Footer (Hidden on Print) -->
+  <footer class="no-print mt-8 bg-slate-900 text-slate-300 py-4 px-4 border-t-2 border-[#d97706] text-center text-xs">
+    <p class="font-semibold text-white">
+      Portal Developed & Managed by <span class="text-amber-400">Vikas Kumar</span> | Sh. Swaroop Public Sr. Sec. School, Bagar
+    </p>
+    <p class="text-slate-400 mt-1">
+      Pilani, Jaipur Highway, Bagar, Jhunjhunu, Rajasthan - 333023 • Affiliation/Reg: 151JJN-99-2000
+    </p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE EMBEDDED DATASET (ALL 101 STUDENTS) & PORTAL LOGIC           -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Complete dataset of all 101 students from:
+     * 1. LKG-A & LKG-B (43 students)
+     * 2. Nursery - A (24 students)
+     * 3. UKG - A (34 students)
+     *
+     * Subject order for standard 8-subject format:
+     * [HINDI, HINDI ORAL, ENGLISH, ACTIVITIES, SUPW & DRAWING, ENGLISH ORAL, MATH ORAL, MATHS]
+     * Each subject entry: [Term1_Ob, Term2_Ob, HalfYearly_Ob]
+     */
+    const STANDARD_SUBJECTS = [
+      "HINDI",
+      "HINDI ORAL",
+      "ENGLISH",
+      "ACTIVITIES",
+      "SUPW & DRAWING",
+      "ENGLISH ORAL",
+      "MATH ORAL",
+      "MATHS"
+    ];
+
+    const STUDENTS_DATA = [
+      // ==================== LKG-A & LKG-B (43 STUDENTS) ====================
+      {
+        id: 1, name: "ANVI", father: "HARI SINGH", roll: "1", adm: "5643", dob: "15-12-2021", cls: "LKG-A",
+        addr: "KULHARIA KI DHANI, BUDANIA, JHUNJHUNU",
+        marks: [[8,9,65],[6,8,70],[8,8,65],[10,10,70],[10,10,70],[7,8,68],[8,9,70],[8,8,68]],
+        totalOb: 681, totalMM: 720, pct: "94.58%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 2, name: "ARYAN GAURI", father: "KHALIL", roll: "2", adm: "5617", dob: "17-12-2021", cls: "LKG-A",
+        addr: "PAHARI MOHLLA, WARD NO-05 BAGAR",
+        marks: [[7,9,62],[6,8,68],[7,9,60],[10,10,70],[10,10,70],[6,8,67],[7,9,68],[7,8,65]],
+        totalOb: 661, totalMM: 720, pct: "91.81%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 3, name: "AYANSHU KULDEEP", father: "GAJANAND", roll: "40", adm: "5403", dob: "27-11-2021", cls: "LKG-A",
+        addr: "ward no 2 jatawas bagar",
+        marks: [[6,"A",61],[6,"A",68],[6,10,50],[9,10,70],[9,10,70],[6,6,65],[6,8,66],[6,8,65]],
+        totalOb: 621, totalMM: 720, pct: "86.25%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 4, name: "BHAVISHYA", father: "UPESH KUMAR SAINI", roll: "3", adm: "5357", dob: "09-11-2021", cls: "LKG-A",
+        addr: "KHUDANA",
+        marks: [[9,8,68],[9,10,70],[10,8,68],[10,10,70],[10,10,70],[8,8,70],[9,8,70],[9,8,70]],
+        totalOb: 700, totalMM: 720, pct: "97.22%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 5, name: "DAKSH MAHLA", father: "LOKESH KUMAR", roll: "4", adm: "5566", dob: "03-03-2022", cls: "LKG-A",
+        addr: "MAROT KA BAS",
+        marks: [[6,7,60],[6,7,68],[9,7,55],[7,10,70],[9,10,70],[5,7,65],[7,8,68],[7,8,65]],
+        totalOb: 641, totalMM: 720, pct: "89.03%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 6, name: "Deepanshi Sharma", father: "Amit Kumar Sharma", roll: "5", adm: "5405", dob: "27-04-2022", cls: "LKG-A",
+        addr: "Ward N.13, Khedi Mohalla, Bagar",
+        marks: [["A","A",60],["A","A",68],["A","A",62],["A","A",70],["A","A",70],["A","A",68],["A","A",65],["A","A",60]],
+        totalOb: 523, totalMM: 720, pct: "72.64%", result: "Pass", perf: "Good"
+      },
+      {
+        id: 7, name: "DIMPI MEENA", father: "", roll: "", adm: "", dob: "", cls: "LKG-A",
+        addr: "",
+        marks: [[8,8,58],[7,5,65],[9,"A",55],[10,9,70],[10,9,70],[8,"A",65],[8,8,68],[7,8,62]],
+        totalOb: 627, totalMM: 720, pct: "87.08%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 8, name: "DIVYANSHI KUMAWAT", father: "SACHIN KUMAR KUMAWET", roll: "6", adm: "5478", dob: "11-04-2022", cls: "LKG-A",
+        addr: "WARD NO 07 BAGAR",
+        marks: [[7,8,60],[7,8,68],[8,8,60],[10,10,70],[10,10,70],[7,8,65],[8,9,67],[8,9,65]],
+        totalOb: 660, totalMM: 720, pct: "91.67%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 9, name: "GARGI", father: "SURESH", roll: "7", adm: "5400", dob: "16-10-2021", cls: "LKG-A",
+        addr: "WARD NO-12, KHATIKAN MOHLLA, BAGAR",
+        marks: [["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"]],
+        totalOb: 0, totalMM: 720, pct: "0.00%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 10, name: "HARSHAL SHEKAWAT", father: "ANKIT SINGH", roll: "8", adm: "5623", dob: "18-01-2022", cls: "LKG-A",
+        addr: "9351547151",
+        marks: [[8,"A","-"],[8,"A","-"],[7,"A","-"],[9,"A","-"],[9,"A","-"],[6,"A","-"],[8,"A","-"],[8,"A","-"]],
+        totalOb: 63, totalMM: 720, pct: "8.75%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 11, name: "HARSIT", father: "PRADEEP KUMAR", roll: "9", adm: "5530", dob: "07-05-2022", cls: "LKG-A",
+        addr: "BUDANA",
+        marks: [[8,9,68],[7,9,70],[8,9,68],[9,10,70],[9,10,70],[7,9,70],[7,9,70],[7,9,68]],
+        totalOb: 690, totalMM: 720, pct: "95.83%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 12, name: "HIMANI", father: "RAKESH KUMAR", roll: "10", adm: "5312", dob: "10-04-2022", cls: "LKG-A",
+        addr: "ward no 8 bagar pahari mohalla",
+        marks: [[9,9,69],[9,9,70],[9,10,68],[10,10,70],[10,10,70],[9,8,70],[10,10,68],[9,9,68]],
+        totalOb: 703, totalMM: 720, pct: "97.64%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 13, name: "HIMANSHI SAINI", father: "VIJENDRA KUMAR", roll: "11", adm: "5488", dob: "21-12-2021", cls: "LKG-A",
+        addr: "ASHOK NAGAR",
+        marks: [[7,9,62],[7,8,68],[8,10,62],[9,10,70],[9,10,70],[7,8,62],[8,10,68],[8,9,65]],
+        totalOb: 664, totalMM: 720, pct: "92.22%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 14, name: "JASVINDAR SINGH", father: "BHAWANI SINGH SHEKHAWAT", roll: "12", adm: "5497", dob: "29-08-2020", cls: "LKG-A",
+        addr: "JAIPAHARI",
+        marks: [[8,8,64],[5,8,67],[8,10,68],[10,10,70],[10,10,70],[5,6,70],[7,10,68],[7,8,65]],
+        totalOb: 672, totalMM: 720, pct: "93.33%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 15, name: "JYANSHU", father: "ASHOK KUMAR", roll: "13", adm: "5562", dob: "04-06-2021", cls: "LKG-A",
+        addr: "JEEWA WALI DHANI",
+        marks: [[10,10,62],[7,6,57],[10,10,63],[10,10,70],[10,10,70],[7,6,57],[10,10,58],[8,8,64]],
+        totalOb: 643, totalMM: 720, pct: "89.31%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 16, name: "KAPIL", father: "UDAY SINGH", roll: "", adm: "", dob: "02-06-2022", cls: "LKG-A",
+        addr: "WARD NO-09, BUDANA",
+        marks: [[6,8,55],[5,5,55],[6,8,50],[9,10,70],[9,10,70],[6,7,55],[6,8,55],[6,8,60]],
+        totalOb: 587, totalMM: 720, pct: "81.53%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 17, name: "KAVYA", father: "TEJPAL FOGAT", roll: "14", adm: "5587", dob: "11-06-2021", cls: "LKG-A",
+        addr: "WARD NO-07, BAGAR, JHUNJHUNU",
+        marks: [[10,9,68],[8,9,70],[10,10,69],[10,10,70],[10,10,70],[9,9,70],[10,10,70],[10,10,70]],
+        totalOb: 711, totalMM: 720, pct: "98.75%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 18, name: "keshav nirmal", father: "sumer singh nirmal", roll: "15", adm: "5406", dob: "02-09-2021", cls: "LKG-A",
+        addr: "ward no 3 Jatawas, bagar",
+        marks: [[9,10,69],[8,10,70],[10,10,69],[10,10,70],[10,10,70],[8,10,68],[8,10,70],[8,10,68]],
+        totalOb: 705, totalMM: 720, pct: "97.92%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 19, name: "LAKSHITA SAINI", father: "SURJEET SAINI", roll: "16", adm: "5580", dob: "22-10-2021", cls: "LKG-A",
+        addr: "WARD NO-04, ASHOK NAGAR, BAGAR, JHUNJHUNU",
+        marks: [["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"]],
+        totalOb: 0, totalMM: 720, pct: "0.00%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 20, name: "LAVISH", father: "PAYARELAL", roll: "17", adm: "5415", dob: "01-08-2021", cls: "LKG-A",
+        addr: "KASIMPURA",
+        marks: [[8,"A",64],[5,"A",58],[7,10,62],[9,9,70],[9,9,70],[7,6,59],[6,"A",58],[6,"A",64]],
+        totalOb: 596, totalMM: 720, pct: "82.78%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 21, name: "LIHAN", father: "ANIL", roll: "18", adm: "5391", dob: "17-11-2021", cls: "LKG-A",
+        addr: "BAKHATAWARPURA",
+        marks: [[8,"A",60],[5,"A",55],[6,"A",55],[9,"A",70],[9,"A",70],[6,"A",58],[7,"A",55],[7,"A",60]],
+        totalOb: 540, totalMM: 720, pct: "75.00%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 22, name: "LOVE CHOUDHARY", father: "PRAGYA KULHAR", roll: "19", adm: "5517", dob: "01-05-2022", cls: "LKG-A",
+        addr: "",
+        marks: [[6,10,60],[6,10,55],[6,10,50],[6,10,70],[6,10,70],[8,10,70],[6,9,55],[10,9,60]],
+        totalOb: 622, totalMM: 720, pct: "86.39%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 23, name: "MAHIKA SAINI", father: "SURENDRA KUMAR", roll: "", adm: "", dob: "04-07-2022", cls: "LKG-A",
+        addr: "ASHOK NAGAR, BAGAR",
+        marks: [[9,7,58],[10,7,55],[9,8,60],[10,10,70],[10,10,70],[9,5,58],[8,8,58],[8,8,60]],
+        totalOb: 625, totalMM: 720, pct: "86.81%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 24, name: "MANASVI CHOUDHARY (D)", father: "SACHIN KUMAR", roll: "20", adm: "5306", dob: "14-12-2021", cls: "LKG-A",
+        addr: "HOUSING BOARD JHUNJHUNU",
+        marks: [[8,8,60],[5,7,57],[6,8,58],[9,9,70],[9,9,70],[6,7,58],[8,8,58],[5,7,60]],
+        totalOb: 610, totalMM: 720, pct: "84.72%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 25, name: "MIHUL SAINI", father: "SANJAY KUMAR", roll: "21", adm: "5591", dob: "13-10-2021", cls: "LKG-A",
+        addr: "WARD NO-04, ASHOK NAGAR, BAGAR, JHUNJHUNU",
+        marks: [["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"]],
+        totalOb: 0, totalMM: 720, pct: "0.00%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 26, name: "MOHAMMED ARMAN (D)", father: "MOHD RIYAJ", roll: "22", adm: "5401", dob: "17-08-2021", cls: "LKG-A",
+        addr: "",
+        marks: [[10,10,60],[10,9,57],[10,10,61],[10,8,70],[10,10,70],[10,10,58],[10,10,58],[10,9,60]],
+        totalOb: 650, totalMM: 720, pct: "90.28%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 27, name: "MOHMMAD ARSAD", father: "RAFIK SHEKH", roll: "23", adm: "5589", dob: "21-11-2021", cls: "LKG-A",
+        addr: "WARD NO-14, BAGAR, JHUNJHUNU",
+        marks: [[9,10,"-"],[10,10,"-"],[10,10,"-"],[10,9,"-"],[10,8,"-"],[8,10,"-"],[10,8,"-"],[7,10,"-"]],
+        totalOb: 149, totalMM: 720, pct: "20.69%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 28, name: "NAMAN SAMRIYA", father: "MUKESH SAMARIA", roll: "24", adm: "5404", dob: "13-08-2021", cls: "LKG-A",
+        addr: "WARD NO 10 BAGAR",
+        marks: [[9,10,"-"],[9,10,"-"],[9,9,"-"],[9,10,"-"],[10,10,"-"],[8,10,"-"],[10,10,"-"],[10,9,"-"]],
+        totalOb: 152, totalMM: 720, pct: "21.11%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 29, name: "NISHCHAY CHOUDHARY", father: "VIKASH DHINDHWAL", roll: "26", adm: "5516", dob: "22-08-2022", cls: "LKG-A",
+        addr: "",
+        marks: [[8,8,60],[5,7,57],[6,8,50],[9,9,70],[9,9,70],[6,7,58],[7,8,58],[7,7,60]],
+        totalOb: 603, totalMM: 720, pct: "83.75%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 30, name: "NITEEN KUMAR", father: "RAVINDRA", roll: "25", adm: "5646", dob: "11-09-2021", cls: "LKG-A",
+        addr: "V.P-KASIMPURA, JHUNJHUNU, RAJ.",
+        marks: [[8,8,62],[5,7,55],[7,8,58],[10,10,70],[10,10,70],[7,8,70],[7,7,56],[7,7,62]],
+        totalOb: 629, totalMM: 720, pct: "87.36%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 31, name: "NIYA MEENA", father: "SANJEEV KUMAR MEENA", roll: "27", adm: "5390", dob: "12-09-2021", cls: "LKG-A",
+        addr: "DESOOSAR",
+        marks: [[8,9,60],[8,8,60],[9,10,62],[10,10,70],[10,6,70],[9,9,63],[10,9,63],[10,9,63]],
+        totalOb: 655, totalMM: 720, pct: "90.97%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 32, name: "PARTH SINGH SHEKHAWAT", father: "VIRENDRA SINGH SHEKHAWAT", roll: "28", adm: "5531", dob: "08-09-2021", cls: "LKG-A",
+        addr: "BAGAR WARD NO-09.SHEKHAWAT COLONY",
+        marks: [[6,9,64],[6,8,58],[6,9,60],[10,10,70],[10,10,70],[6,9,70],[6,9,57],[6,9,65]],
+        totalOb: 643, totalMM: 720, pct: "89.31%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 33, name: "POOJA BADGURJAR", father: "RAJESH", roll: "29", adm: "5402", dob: "18-09-2021", cls: "LKG-A",
+        addr: "WARD NO-11, KHATIKAN MOHLLA, BAGAR JHUNJHUNU",
+        marks: [["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"]],
+        totalOb: 0, totalMM: 720, pct: "0.00%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 34, name: "PRAVYA CHOUDHARY", father: "VISHAL SINGH", roll: "30", adm: "5522", dob: "29-11-2021", cls: "LKG-A",
+        addr: "",
+        marks: [[6,"A",60],[6,"A",58],[6,"A",55],[10,"A",70],[10,"A",70],[6,"A",70],[6,"A",58],[6,"A",62]],
+        totalOb: 559, totalMM: 720, pct: "77.64%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 35, name: "RONIT FOGAT", father: "AMIT PHOGAT", roll: "31", adm: "5631", dob: "14-05-2022", cls: "LKG-A",
+        addr: "V. P-KASIMPURA, DIST-JHUNJHUNU,RAJ.",
+        marks: [[8,9,62],[5,8,57],[7,8,65],[10,10,70],[10,10,70],[7,8,70],[7,10,58],[7,8,64]],
+        totalOb: 648, totalMM: 720, pct: "90.00%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 36, name: "SARANSH BHATALIA", father: "SANDEEP KUMAR", roll: "32", adm: "5389", dob: "25-08-2021", cls: "LKG-A",
+        addr: "V. P-MALIGAON DIST-JHUNJHUNU,RAJ.",
+        marks: [[8,8,62],[5,8,57],[7,8,63],[10,10,70],[10,10,70],[7,8,58],[6,10,57],[6,8,65]],
+        totalOb: 631, totalMM: 720, pct: "87.64%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 37, name: "SHAAN ALHA", father: "RAJESH", roll: "33", adm: "5311", dob: "23-08-2021", cls: "LKG-A",
+        addr: "WARD NO 10 BAGAR",
+        marks: [[6,8,63],[5,5,58],[6,6,55],[10,10,70],[10,10,70],[6,6,58],[7,10,58],[7,8,62]],
+        totalOb: 614, totalMM: 720, pct: "85.28%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 38, name: "SHAURYA SWAMI", father: "PRAKASH SWAMI", roll: "34", adm: "5590", dob: "10-12-2021", cls: "LKG-A",
+        addr: "WARD NO-03, JATAWAS BAGAR, JHUNJHUNU",
+        marks: [[9,8,60],[6,7,55],[6,9,50],[10,10,70],[10,9,70],[6,9,70],[6,10,57],[6,8,65]],
+        totalOb: 626, totalMM: 720, pct: "86.94%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 39, name: "SHREYAS PACHAR", father: "SANDEEP PACHAR", roll: "35", adm: "5519", dob: "09-12-2021", cls: "LKG-A",
+        addr: "",
+        marks: [[6,8,60],[6,7,55],[6,10,55],[10,10,70],[10,10,70],[6,10,58],[6,10,55],[6,10,62]],
+        totalOb: 616, totalMM: 720, pct: "85.56%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 40, name: "VANSH", father: "VIJENDRA", roll: "36", adm: "4620", dob: "03-08-2021", cls: "LKG-A",
+        addr: "WARD NO-04, SEWA RAM KI DHANI BAGAR, JHUNJHUNU",
+        marks: [["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"]],
+        totalOb: 0, totalMM: 720, pct: "0.00%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 41, name: "VANSH SIHAG", father: "NAVEEN KUMAR", roll: "37", adm: "5641", dob: "12-05-2021", cls: "LKG-A",
+        addr: "V.P.O- MAINANA, DIST-JHUNJHUNU, RAJ.",
+        marks: [[7,9,68],[7,8,70],[10,10,68],[10,10,70],[9,10,70],[8,8,70],[9,9,68],[9,9,64]],
+        totalOb: 690, totalMM: 720, pct: "95.83%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 42, name: "YUVANK BUDANIA", father: "NAGESH KUMAR", roll: "39", adm: "5518", dob: "09-08-2022", cls: "LKG-A",
+        addr: "V.,P-ALSISAR JHUNJHUNU",
+        marks: [[6,6,60],[6,6,57],[6,6,50],[6,6,70],[6,6,70],[6,6,70],[6,6,58],[6,6,60]],
+        totalOb: 591, totalMM: 720, pct: "82.08%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 43, name: "YASHVI", father: "MUKESH", roll: "38", adm: "4620", dob: "29-01-2022", cls: "LKG-B",
+        addr: "WARD NO-01, JATAWAS BAGAR, JHUNJHUNU",
+        isTwoTerm: true,
+        customSubjects: ["HINDI", "HINDI ORAL", "ENGLISH", "ENGLISH ORAL", "MATH ORAL", "SUPW"],
+        marks: [["-","-"],["-","-"],["-","-"],["-","-"],["-","-"],["-","-"]],
+        totalOb: 0, totalMM: 120, pct: "0.00%", result: "Fail", perf: "Very Poor"
+      },
+
+      // ==================== NURSERY - A (24 STUDENTS) ====================
+      {
+        id: 44, name: "AVIKA", father: "SUNIL KUMAR", roll: "", adm: "5680", dob: "28-01-2023", cls: "Nursery - A",
+        addr: "V.P O-BAKHTAWARPURA",
+        marks: [[8,"A",60],[8,"A",58],[9,"A",50],[9,7,70],[8,8,70],[8,"A",55],[9,8,56],[10,10,60]],
+        totalOb: 581, totalMM: 720, pct: "80.69%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 45, name: "BHUMIKA", father: "JAI NARAYAN", roll: "", adm: "4620", dob: "30-10-2022", cls: "Nursery - A",
+        addr: "WARD NO-03, JATAWAS",
+        marks: [[7,"A","-"],[8,"A","-"],[8,"A","-"],[10,"A","-"],[9,"A","-"],[5,"A","-"],[9,"A","-"],[8,"A","-"]],
+        totalOb: 64, totalMM: 720, pct: "8.89%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 46, name: "DAKSH LILU", father: "DEVILAL GURJAR", roll: "", adm: "", dob: "12-09-2022", cls: "Nursery - A",
+        addr: "VPO-DESUSAR",
+        marks: [[9,10,60],[9,8,70],[8,8,50],[10,7,70],[9,10,70],[7,10,55],[8,9,58],[8,6,65]],
+        totalOb: 634, totalMM: 720, pct: "88.06%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 47, name: "DIKSHIT", father: "SANJAY KUMAR", roll: "3", adm: "5583", dob: "04-12-2022", cls: "Nursery - A",
+        addr: "WARD NO-04, ASHOK NAGAR, BAGAR",
+        marks: [[7,"A","-"],[9,"A","-"],[8,"A","-"],[10,"A","-"],[8,"A","-"],[6,"A","-"],[9,"A","-"],[10,"A","-"]],
+        totalOb: 67, totalMM: 720, pct: "9.31%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 48, name: "DITYA SAINI", father: "DEEPAK KUMAR", roll: "", adm: "", dob: "19-04-2023", cls: "Nursery - A",
+        addr: "V.P-KASIMPURA, DIST-JHUNJHUHNU,RAJ.",
+        marks: [[8,8,60],[7,8,58],[5,6,50],[10,8,70],[9,9,70],[5,6,50],[9,8,56],[9,10,62]],
+        totalOb: 601, totalMM: 720, pct: "83.47%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 49, name: "GIHAN BHATTLIYA", father: "PRAMOD KUMAR", roll: "2", adm: "5633", dob: "30-08-2023", cls: "Nursery - A",
+        addr: "V.P-KASIMPURA DIST-JHUNJHUNU RAJ.",
+        marks: [[10,9,62],[8,9,58],[9,7,60],[10,10,70],[9,9,70],[7,8,55],[9,10,56],[9,8,64]],
+        totalOb: 636, totalMM: 720, pct: "88.33%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 50, name: "HARSH KUMAR", father: "RAKESH KUMAR", roll: "3", adm: "5653", dob: "24-08-2022", cls: "Nursery - A",
+        addr: "V.P-BAKHTAWARPURA DIST-JHUNJHUNU RAJ.",
+        marks: [[7,8,62],[5,4,58],[6,5,50],[8,9,70],[9,8,70],[4,5,55],[8,9,56],[8,5,62]],
+        totalOb: 591, totalMM: 720, pct: "82.08%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 51, name: "HARSHIT", father: "SARJEET", roll: "7", adm: "5678", dob: "22-12-2021", cls: "Nursery - A",
+        addr: "V. P- DESHUSAR DIST-JHUNJHUNU RAJ.",
+        marks: [[7,"A",63],[9,"A",70],[8,"A",50],[7,"A",70],[7,"A",70],[9,"A",50],[8,"A",55],[8,"A",62]],
+        totalOb: 553, totalMM: 720, pct: "76.81%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 52, name: "JANVI", father: "MANOJ KUMAR", roll: "8", adm: "5622", dob: "11-08-2022", cls: "Nursery - A",
+        addr: "V. P-MALIGAON, DIST-JHUNJHNU, RAJ.",
+        marks: [[10,9,64],[8,9,70],[9,8,65],[6,7,70],[10,10,70],[10,7,65],[10,9,58],[8,9,65]],
+        totalOb: 666, totalMM: 720, pct: "92.50%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 53, name: "MANSI SHARMA", father: "RAKESH KUMAR", roll: "10", adm: "5638", dob: "17-02-2022", cls: "Nursery - A",
+        addr: "V.P- KHUDANA, DIST-JHUNJHUNU, RAJ.",
+        marks: [[10,10,68],[10,10,70],[10,10,70],[9,10,70],[10,10,70],[10,10,70],[10,10,70],[10,10,70]],
+        totalOb: 717, totalMM: 720, pct: "99.58%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 54, name: "MAYANK SAINI", father: "NEERAJ SAINI", roll: "11", adm: "5585", dob: "11-05-2022", cls: "Nursery - A",
+        addr: "WARD NO-10, BAGAR DIST-JHUNJHUNU RAJ.",
+        marks: [[9,10,67],[10,10,70],[8,10,70],[9,9,70],[10,9,70],[10,9,70],[9,10,66],[8,7,68]],
+        totalOb: 698, totalMM: 720, pct: "96.94%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 55, name: "MOKSHITA KUMAWAT", father: "RAMCHANDRA", roll: "12", adm: "5584", dob: "28-08-2022", cls: "Nursery - A",
+        addr: "WARD NO-08, SHANI MANDIR KE PASS, BAGAR, DIST.-JHUNJHUNU, RAJ.",
+        marks: [[10,10,68],[10,10,70],[10,10,65],[9,9,70],[10,9,70],[8,9,70],[10,9,70],[9,8,68]],
+        totalOb: 701, totalMM: 720, pct: "97.36%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 56, name: "NAVEEN", father: "SURESH BANJARA", roll: "13", adm: "5582", dob: "03-09-2022", cls: "Nursery - A",
+        addr: "WARD NO-06 BAGAR, DIST-JHUNJHUNU, RAJ.",
+        marks: [[8,7,60],[6,7,65],[5,6,50],[8,8,70],[9,9,70],[5,5,50],[8,9,65],[8,7,62]],
+        totalOb: 607, totalMM: 720, pct: "84.31%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 57, name: "NIKHIL KUMAWAT", father: "PREM PRAKASH KUMAWAT", roll: "14", adm: "5580", dob: "03-09-2022", cls: "Nursery - A",
+        addr: "WARD NO-08, SHANI MANDIR KE PASS,BAGAR, DIST- JHUNJHUNU,RAJ.",
+        marks: [[9,"A",60],[8,"A",68],[8,"A",60],[7,"A",70],[10,"A",70],[10,"A",65],[8,"A",66],[9,"A",64]],
+        totalOb: 592, totalMM: 720, pct: "82.22%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 58, name: "NIRA CHOUDHARY", father: "NAVEEN", roll: "15", adm: "5609", dob: "21-12-2022", cls: "Nursery - A",
+        addr: "WARD NO-56.BAGAR.DIST- JHUNJHUNU, RAJ.",
+        marks: [[9,"A","-"],[8,"A","-"],[5,"A","-"],[6,"A","-"],[8,"A","-"],[10,"A","-"],[5,"A","-"],[6,"A","-"]],
+        totalOb: 57, totalMM: 720, pct: "7.92%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 59, name: "PALKEE", father: "SANDEEP KUMAR", roll: "", adm: "", dob: "02-11-2021", cls: "Nursery - A",
+        addr: "GOTHARI",
+        marks: [[9,10,62],[9,9,70],[10,9,"A"],[8,9,70],[10,10,70],[10,9,70],[10,10,70],[10,10,"A"]],
+        totalOb: 564, totalMM: 720, pct: "78.33%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 60, name: "PRIT NUNIA", father: "KULDEEP SAINI", roll: "16", adm: "5629", dob: "21-01-2023", cls: "Nursery - A",
+        addr: "V. P-NUNIA GOTHRA, DIST-JHUNJHUNU, RAJ.",
+        marks: [[9,8,65],[9,8,68],[9,8,60],[8,9,70],[10,9,70],[10,7,70],[10,10,68],[7,7,65]],
+        totalOb: 674, totalMM: 720, pct: "93.61%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 61, name: "RIYANSHIKA KUMARI", father: "MANISH KUMAR SAINI", roll: "28", adm: "5586", dob: "26-10-2022", cls: "Nursery - A",
+        addr: "WARD NO-11, BAGAR, DIST-JHUNJHUNU, RAJ.",
+        marks: [[9,10,65],[8,10,68],[10,10,66],[10,9,70],[10,10,70],[10,8,65],[9,9,70],[8,8,63]],
+        totalOb: 685, totalMM: 720, pct: "95.14%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 62, name: "SURYANSH JANGIR", father: "ASHISH KUAMAR", roll: "19", adm: "5644", dob: "07-07-2023", cls: "Nursery - A",
+        addr: "V.P-MAKHAR, DIST-JHUNJHUNU, RAJ.",
+        marks: [[7,8,64],[7,6,70],[8,"A",50],[9,9,70],[8,8,70],[7,"A",50],[9,8,65],[6,8,62]],
+        totalOb: 609, totalMM: 720, pct: "84.58%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 63, name: "VANSH", father: "HOSIYAR SINGH", roll: "20", adm: "5620", dob: "28-02-2023", cls: "Nursery - A",
+        addr: "ASHOK NAGAR, MAKHAR,DIST- JHUNJHUNU RAJ.",
+        marks: [[7,8,60],[7,6,70],[5,6,60],[9,8,70],[10,9,70],[5,4,65],[8,9,65],[8,7,62]],
+        totalOb: 638, totalMM: 720, pct: "88.61%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 64, name: "VEER CHOUDHARY", father: "NISHANT CHOUDHARY", roll: "21", adm: "5610", dob: "19-08-2022", cls: "Nursery - A",
+        addr: "INDIRA NAGAR, BAGAR, DIST- JHUNJHUHN,RAJ.",
+        marks: [["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"],["A","A","-"]],
+        totalOb: 0, totalMM: 720, pct: "0.00%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 65, name: "VEERU SAINI", father: "VIJENDRA SAINI", roll: "22", adm: "5581", dob: "28-05-2022", cls: "Nursery - A",
+        addr: "WARD NO-04, SEWA RAM KI DHANI, BAGAR, DIT-JHUNJHUNU,RAJ.",
+        marks: [[8,"A",62],[7,"A",70],[5,10,60],[10,8,70],[9,9,70],[5,10,50],[8,"A",65],[7,"A",64]],
+        totalOb: 607, totalMM: 720, pct: "84.31%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 66, name: "VIHANA", father: "SANDEEP KUMAR", roll: "24", adm: "5683", dob: "27-06-2022", cls: "Nursery - A",
+        addr: "V.P- BAKHTAWARPURA, DIST- JHUNJHUNU, RAJ.",
+        marks: [[9,"A",69],[8,"A",70],[10,7,70],[10,9,70],[10,10,70],[8,7,70],[9,6,68],[9,6,70]],
+        totalOb: 675, totalMM: 720, pct: "93.75%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 67, name: "VYAN SAINI", father: "MATA PRASAD SAINI", roll: "23", adm: "5621", dob: "14-10-2022", cls: "Nursery - A",
+        addr: "WARD NO-03, SEWA RAM KI DHANI, BAGAR, DIST-JHUNJHUNU, RAJ.",
+        marks: [[8,8,65],[7,6,70],[10,8,55],[10,9,70],[9,9,70],[8,8,50],[9,10,65],[8,10,68]],
+        totalOb: 650, totalMM: 720, pct: "90.28%", result: "Pass", perf: "Excellent"
+      },
+
+      // ==================== UKG - A (34 STUDENTS) ====================
+      {
+        id: 68, name: "AANAV (D)", father: "ASHEESH", roll: "1", adm: "5299", dob: "11-06-2020", cls: "UKG - A",
+        addr: "KISAN COLONY JHUNJHUNU",
+        marks: [[8,7,60],[8,8,70],[8,8,55],[9,9,70],[10,10,70],[10,10,58],[8,8,58],[8,8,65]],
+        totalOb: 643, totalMM: 720, pct: "89.31%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 69, name: "AMAN KUMAWAT", father: "RAKESH KUMAWAT", roll: "2", adm: "5250", dob: "05-04-2021", cls: "UKG - A",
+        addr: "SANI MANDIR KE PASS BAGAR",
+        marks: [[7,8,68],[8,8,70],[8,8,65],[8,10,70],[10,10,70],[10,10,70],[7,10,70],[7,8,66]],
+        totalOb: 686, totalMM: 720, pct: "95.28%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 70, name: "DHRITI KULHARI (D)", father: "NAVEEN", roll: "3", adm: "5520", dob: "22-05-2021", cls: "UKG - A",
+        addr: "",
+        marks: [[5,8,60],[10,7,70],[7,5,60],[10,10,70],[10,10,70],[8,10,55],[10,9,58],[8,9,66]],
+        totalOb: 645, totalMM: 720, pct: "89.58%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 71, name: "DIVYA SAINI", father: "PANKAJ SAINI", roll: "4", adm: "5118", dob: "22-12-2020", cls: "UKG - A",
+        addr: "VPO- KHUDANA",
+        marks: [[8,10,69],[10,10,70],[8,10,69],[10,10,70],[10,10,70],[10,10,70],[10,10,70],[8,10,70]],
+        totalOb: 712, totalMM: 720, pct: "98.89%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 72, name: "HAMZA PATHAN", father: "WAJID KHAN", roll: "5", adm: "5652", dob: "29-10-2020", cls: "UKG - A",
+        addr: "V.P- JAIPAHARI, DIST-JHUNJHUNU, RAJ.",
+        marks: [[7,7,60],[7,7,55],[6,7,55],[9,10,70],[10,10,70],[10,10,58],[10,8,57],[7,9,65]],
+        totalOb: 624, totalMM: 720, pct: "86.67%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 73, name: "HANEESH SAINI", father: "SOHAN LAL SAINI", roll: "6", adm: "5094", dob: "11-07-2021", cls: "UKG - A",
+        addr: "DULAI KI DHANI, KHUDANA",
+        marks: [[7,6,60],[8,9,70],[7,"A",57],[8,10,70],[10,10,70],[10,"A",57],[8,8,57],[8,9,65]],
+        totalOb: 624, totalMM: 720, pct: "86.67%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 74, name: "HEMANT KULDEEP", father: "GAJANAND", roll: "7", adm: "5599", dob: "07-11-2020", cls: "UKG - A",
+        addr: "WARD NO-02, JATAWAS, BAGAR, JHUNJHUNU",
+        marks: [[7,9,62],[9,9,70],[8,"A",55],[10,10,70],[10,10,70],[6,"A",57],[8,9,57],[9,9,57]],
+        totalOb: 621, totalMM: 720, pct: "86.25%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 75, name: "HITEKSHA BUNDELA", father: "YEGESH BUNDELA", roll: "8", adm: "5594", dob: "13-09-2020", cls: "UKG - A",
+        addr: "MOHLLA KHATIKAN BAGAR, JHUNJHUNU, RAJ.",
+        marks: [[8,9,65],[8,9,70],[9,8,60],[10,10,70],[10,10,70],[10,9,58],[8,9,70],[8,9,70]],
+        totalOb: 677, totalMM: 720, pct: "94.03%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 76, name: "IVAAN JANGIR", father: "ASHISH KUMAR", roll: "9", adm: "5133", dob: "12-11-2020", cls: "UKG - A",
+        addr: "",
+        marks: [[9,9,69],[9,10,70],[8,10,68],[10,10,70],[10,10,70],[10,10,70],[9,10,70],[9,10,70]],
+        totalOb: 710, totalMM: 720, pct: "98.61%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 77, name: "JOYA BANO", father: "RAFIK SHEKH", roll: "10", adm: "5596", dob: "09-05-2020", cls: "UKG - A",
+        addr: "WARD NO-14, BAGAR, JHUNJHUNU,RAJ.",
+        marks: [[5,8,"-"],[10,8,"-"],[8,7,"-"],[8,10,"-"],[10,10,"-"],[10,10,"-"],[9,9,"-"],[8,9,"-"]],
+        totalOb: 139, totalMM: 720, pct: "19.31%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 78, name: "KANISHK", father: "ASHOK KUMAR", roll: "11", adm: "5600", dob: "09-01-2020", cls: "UKG - A",
+        addr: "WARD NO-14, BAGAR, JHUNJHUNU",
+        marks: [[8,9,60],[10,9,58],[7,8,55],[8,10,70],[10,10,70],[10,9,58],[9,8,58],[10,8,60]],
+        totalOb: 632, totalMM: 720, pct: "87.78%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 79, name: "KAVYASH GURJAR (D)", father: "MAHENDRA KUMAR GURJAR", roll: "12", adm: "4888", dob: "23-03-2021", cls: "UKG - A",
+        addr: "WARD NO 08 BAIRAWALI DHANI",
+        marks: [[8,7,60],[8,8,70],[9,9,62],[10,10,70],[10,10,70],[10,9,70],[7,8,58],[9,9,60]],
+        totalOb: 661, totalMM: 720, pct: "91.81%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 80, name: "LAKSHIT JAMALPURIA", father: "SURJEET SAINI", roll: "13", adm: "5595", dob: "21-05-2020", cls: "UKG - A",
+        addr: "WARD NO-04, ASHOK NAGAR, BAGAR, JHUNJHUNU,RAJ.",
+        marks: [[6,8,"-"],[9,8,"-"],[8,7,"-"],[10,10,"-"],[10,10,"-"],[10,10,"-"],[10,9,"-"],[8,9,"-"]],
+        totalOb: 142, totalMM: 720, pct: "19.72%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 81, name: "LAKSHIT SAINI", father: "MUKESH KUMAR", roll: "15", adm: "5210", dob: "14-07-2020", cls: "UKG - A",
+        addr: "Khudana",
+        marks: [[8,7,60],[8,7,70],[7,8,57],[10,10,70],[10,10,70],[8,8,70],[8,10,58],[8,7,66]],
+        totalOb: 655, totalMM: 720, pct: "90.97%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 82, name: "LAKSHIT TILOTIYA", father: "VIKRAM KUMAR", roll: "14", adm: "5521", dob: "21-01-2021", cls: "UKG - A",
+        addr: "WARD NO-01, JHUNJHUNU",
+        marks: [[7,7,"-"],[8,8,"-"],[8,8,"-"],[10,10,"-"],[10,10,"-"],[8,8,"-"],[9,9,"-"],[9,9,"-"]],
+        totalOb: 138, totalMM: 720, pct: "19.17%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 83, name: "LAKSHYA SAINI", father: "RANVEER SINGH", roll: "16", adm: "5211", dob: "14-11-2020", cls: "UKG - A",
+        addr: "Jiwa wali Dhani",
+        marks: [[7,8,62],[8,8,58],[8,10,50],[10,10,70],[10,10,70],[9,10,58],[8,8,58],[8,9,64]],
+        totalOb: 631, totalMM: 720, pct: "87.64%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 84, name: "MIHAN SAINI", father: "VIJAY KUMAR", roll: "17", adm: "5134", dob: "17-10-2020", cls: "UKG - A",
+        addr: "Pawata ki dhani khudana",
+        marks: [[8,9,65],[9,9,70],[9,9,65],[10,10,70],[10,10,70],[10,10,70],[9,9,58],[9,10,66]],
+        totalOb: 684, totalMM: 720, pct: "95.00%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 85, name: "MO. SAMAD", father: "SAKIR HUSSAIN", roll: "18", adm: "5598", dob: "10-11-2020", cls: "UKG - A",
+        addr: "V.P.O- BUDANA, DIST-JHUNJHUNU",
+        marks: [[7,8,"-"],[10,8,"-"],[7,8,"-"],[10,10,"-"],[10,10,"-"],[10,9,"-"],[9,9,"-"],[9,9,"-"]],
+        totalOb: 141, totalMM: 720, pct: "19.58%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 86, name: "NAVYA", father: "KARMVEEN", roll: "19", adm: "5141", dob: "26-08-2020", cls: "UKG - A",
+        addr: "JATAWAS",
+        marks: [[7,7,60],[8,7,55],[9,7,55],[10,10,70],[10,10,70],[9,7,58],[8,8,56],[8,8,60]],
+        totalOb: 617, totalMM: 720, pct: "85.69%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 87, name: "NIVYA", father: "PARDEEP KUMAR", roll: "20", adm: "5073", dob: "22-09-2020", cls: "UKG - A",
+        addr: "Budana",
+        marks: [[8,9,68],[9,10,70],[9,9,68],[10,10,70],[10,10,70],[9,10,70],[9,10,70],[8,10,68]],
+        totalOb: 704, totalMM: 720, pct: "97.78%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 88, name: "PRAVEEN", father: "SURESH BANJARA", roll: "21", adm: "5593", dob: "25-07-2020", cls: "UKG - A",
+        addr: "WARD NO-06, BAGAR, JHUNJHUNU",
+        marks: [[8,7,60],[8,10,55],[7,8,56],[10,10,70],[10,10,70],[9,10,58],[9,10,58],[7,9,68]],
+        totalOb: 637, totalMM: 720, pct: "88.47%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 89, name: "PURAV SAINI", father: "ROSHAN SAINI", roll: "22", adm: "5370", dob: "10-12-2020", cls: "UKG - A",
+        addr: "kasimpura",
+        marks: [[8,7,62],[9,10,55],[6,9,58],[10,10,70],[10,10,70],[8,9,70],[9,10,58],[7,9,65]],
+        totalOb: 649, totalMM: 720, pct: "90.14%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 90, name: "RIYA SAINI", father: "SANJU SAINI", roll: "23", adm: "5216", dob: "27-04-2021", cls: "UKG - A",
+        addr: "Ward number 3 Ashok Nagar bagar",
+        marks: [[8,8,63],[9,9,58],[8,8,60],[10,10,70],[10,10,70],[8,9,70],[9,9,57],[9,9,64]],
+        totalOb: 655, totalMM: 720, pct: "90.97%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 91, name: "RUDRA JANU (D)", father: "SOUMYA JANU", roll: "24", adm: "5250", dob: "03-02-2021", cls: "UKG - A",
+        addr: "MOHANPURA, BHAMARWASI",
+        marks: [[7,7,70],[8,8,70],[8,8,58],[10,10,70],[10,10,70],[8,8,58],[9,8,58],[8,9,60]],
+        totalOb: 650, totalMM: 720, pct: "90.28%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 92, name: "RUDRANSH", father: "ARUN", roll: "25", adm: "5254", dob: "26-10-2021", cls: "UKG - A",
+        addr: "Bakhtawarpura",
+        marks: [[7,7,55],[7,7,55],[8,8,55],[10,10,70],[10,10,70],[8,8,55],[9,9,57],[7,8,60]],
+        totalOb: 610, totalMM: 720, pct: "84.72%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 93, name: "SARTHI BAGORIA", father: "RAJKUMAR", roll: "26", adm: "5232", dob: "20-12-2020", cls: "UKG - A",
+        addr: "Jaipahari",
+        marks: [[8,8,60],[8,8,58],[8,8,58],[10,10,70],[10,10,70],[8,8,58],[9,9,57],[9,9,65]],
+        totalOb: 636, totalMM: 720, pct: "88.33%", result: "Pass", perf: "Very Good"
+      },
+      {
+        id: 94, name: "SHAZRA DIWAN", father: "SAJID DIWAN", roll: "27", adm: "5502", dob: "29-07-2021", cls: "UKG - A",
+        addr: "HOUSE 73, INDIRA NAGAR, JHUNJHUNU,RA.J",
+        marks: [[8,8,"-"],[9,9,"-"],[9,9,"-"],[10,10,"-"],[10,10,"-"],[10,10,"-"],[9,9,"-"],[9,9,"-"]],
+        totalOb: 148, totalMM: 720, pct: "20.56%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 95, name: "SUDYUMAN", father: "ARVIND KUMAR", roll: "28", adm: "5350", dob: "17-04-2021", cls: "UKG - A",
+        addr: "AJRI KHURD",
+        marks: [[9,9,"-"],[9,9,"-"],[9,9,"-"],[10,10,"-"],[10,10,"-"],[10,9,"-"],[9,9,"-"],[9,9,"-"]],
+        totalOb: 149, totalMM: 720, pct: "20.69%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 96, name: "UTKARSH", father: "VIKASH SAINI", roll: "29", adm: "5142", dob: "20-03-2020", cls: "UKG - A",
+        addr: "Pawta ki Dhani khudana",
+        marks: [[9,9,68],[9,9,70],[9,9,68],[10,10,70],[10,10,70],[10,10,70],[10,10,70],[10,10,70]],
+        totalOb: 710, totalMM: 720, pct: "98.61%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 97, name: "VIHAN MEENA", father: "LOKESH MEENA", roll: "D", adm: "5353", dob: "17-06-2020", cls: "UKG - A",
+        addr: "DHANI DEGAN ROOPALISAR",
+        marks: [["AA","AA","-"],["AA","AA","-"],["AA","AA","-"],["AA","AA","-"],["AA","AA","-"],["AA","AA","-"],["AA","AA","-"],["AA","AA","-"]],
+        totalOb: 0, totalMM: 720, pct: "0.00%", result: "Fail", perf: "Very Poor"
+      },
+      {
+        id: 98, name: "VIVAN RAMAWAT", father: "NAVIN KUMAR", roll: "30", adm: "5508", dob: "28-12-2020", cls: "UKG - A",
+        addr: "LAMBA GOTHRA",
+        marks: [[8,8,62],[8,8,58],[8,8,60],[10,10,70],[10,10,70],[9,9,70],[9,9,58],[9,9,65]],
+        totalOb: 655, totalMM: 720, pct: "90.97%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 99, name: "YAKSHITA", father: "RAMESH CHARAR", roll: "31", adm: "5282", dob: "15-12-2020", cls: "UKG - A",
+        addr: "",
+        marks: [[8,8,63],[9,8,58],[8,8,62],[10,10,70],[10,10,70],[8,8,58],[9,9,70],[9,9,68]],
+        totalOb: 661, totalMM: 720, pct: "91.81%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 100, name: "YASH VARDHAN BUNDELA", father: "RAHUL BUNDELA", roll: "32", adm: "5333", dob: "17-11-2020", cls: "UKG - A",
+        addr: "WARD NO 10 BAGAR",
+        marks: [[9,9,69],[10,10,70],[9,9,68],[10,10,70],[10,10,70],[10,10,70],[10,10,70],[9,9,70]],
+        totalOb: 711, totalMM: 720, pct: "98.75%", result: "Pass", perf: "Excellent"
+      },
+      {
+        id: 101, name: "YUVAN SHARMA", father: "SANJAY SHARMA", roll: "33", adm: "5334", dob: "01-01-2022", cls: "UKG - A",
+        addr: "WARD NO 13 MAKHAR",
+        marks: [[9,9,66],[9,9,70],[10,10,65],[10,10,70],[10,10,70],[10,10,70],[9,9,70],[9,9,68]],
+        totalOb: 701, totalMM: 720, pct: "97.36%", result: "Pass", perf: "Excellent"
+      }
+    ];
+
+    // State
+    let filteredStudents = [...STUDENTS_DATA];
+    let currentIndex = 0;
+
+    // DOM Elements
+    const classFilterEl = document.getElementById("classFilter");
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const studentSelectEl = document.getElementById("studentSelect");
+    const filteredCountLabel = document.getElementById("filteredCountLabel");
+    const prevStudentBtn = document.getElementById("prevStudentBtn");
+    const nextStudentBtn = document.getElementById("nextStudentBtn");
+    const recordPositionEl = document.getElementById("recordPosition");
+    const topperChipsEl = document.getElementById("topperChips");
+
+    // Grade Calculation Helper
+    function calculateGrade(obtained, maxMarks, allAbsent) {
+      if (allAbsent) return "AB";
+      const pct = (obtained / maxMarks) * 100;
+      if (pct >= 90) return "A+";
+      if (pct >= 75) return "A";
+      if (pct >= 60) return "B+";
+      if (pct >= 45) return "B";
+      if (pct >= 33) return "C";
+      return "D";
+    }
+
+    // Format individual cell (highlights A / AA in red badge)
+    function formatMarkCell(val) {
+      if (val === "A" || val === "AA") {
+        return `<span class="inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-extrabold text-[11px]">${val}</span>`;
+      }
+      if (val === "-" || val === "" || val === null || val === undefined) {
+        return `<span class="text-slate-400 font-semibold">-</span>`;
+      }
+      return `<span class="font-bold text-slate-900">${val}</span>`;
+    }
+
+    // Numeric extractor for sums
+    function numVal(v) {
+      return typeof v === "number" ? v : 0;
+    }
+
+    // Populate Class Toppers Quick Jump Chips
+    function renderToppers() {
+      const toppers = [
+        { label: "Nursery Topper: Mansi Sharma (99.58%)", id: 53 },
+        { label: "UKG Topper: Divya Saini (98.89%)", id: 71 },
+        { label: "LKG Topper: Kavya (98.75%)", id: 17 }
+      ];
+      topperChipsEl.innerHTML = toppers.map(t => `
+        <button
+          onclick="jumpToStudentById(${t.id})"
+          class="text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-full transition cursor-pointer"
+        >
+          ${t.label}
+        </button>
+      `).join("");
+    }
+
+    window.jumpToStudentById = function(studentId) {
+      classFilterEl.value = "ALL";
+      searchInputEl.value = "";
+      clearSearchBtn.classList.add("hidden");
+      applyFilters(studentId);
+    };
+
+    // Filter students based on Class & Search text
+    function applyFilters(preserveStudentId = null) {
+      const selectedClass = classFilterEl.value;
+      const query = searchInputEl.value.trim().toLowerCase();
+
+      clearSearchBtn.classList.toggle("hidden", query.length === 0);
+
+      filteredStudents = STUDENTS_DATA.filter(st => {
+        const matchesClass = selectedClass === "ALL" || st.cls === selectedClass;
+        if (!matchesClass) return false;
+        if (!query) return true;
+
+        const nameMatch = st.name.toLowerCase().includes(query);
+        const fatherMatch = st.father.toLowerCase().includes(query);
+        const rollMatch = st.roll.toString().toLowerCase() === query || (`roll ${st.roll}`).toLowerCase().includes(query);
+        const admMatch = st.adm.toString().toLowerCase().includes(query);
+        return nameMatch || fatherMatch || rollMatch || admMatch;
+      });
+
+      filteredCountLabel.textContent = filteredStudents.length;
+
+      // Populate Student Dropdown
+      if (filteredStudents.length === 0) {
+        studentSelectEl.innerHTML = `<option value="-1">No matching student found</option>`;
+        currentIndex = 0;
+        recordPositionEl.textContent = "0 of 0";
+        prevStudentBtn.disabled = true;
+        nextStudentBtn.disabled = true;
+        return;
+      }
+
+      studentSelectEl.innerHTML = filteredStudents.map((st, idx) => {
+        const rollDisplay = st.roll ? `Roll ${st.roll}` : "No Roll";
+        const fatherDisplay = st.father ? `S/D/o ${st.father}` : "";
+        return `<option value="${idx}">${rollDisplay} — ${st.name} (${st.cls}) ${fatherDisplay ? "• " + fatherDisplay : ""}</option>`;
+      }).join("");
+
+      // Determine which index to show
+      if (preserveStudentId !== null) {
+        const foundIdx = filteredStudents.findIndex(s => s.id === preserveStudentId);
+        currentIndex = foundIdx >= 0 ? foundIdx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      studentSelectEl.value = currentIndex;
+      renderMarksheet(filteredStudents[currentIndex]);
+    }
+
+    // Render Selected Student's Marksheet
+    function renderMarksheet(st) {
+      if (!st) return;
+
+      // Update navigation controls
+      recordPositionEl.textContent = `Student ${currentIndex + 1} of ${filteredStudents.length}`;
+      prevStudentBtn.disabled = currentIndex <= 0;
+      nextStudentBtn.disabled = currentIndex >= filteredStudents.length - 1;
+
+      // Profile Info
+      document.getElementById("msClassBadge").textContent = `CLASS: ${st.cls}`;
+      document.getElementById("msName").textContent = `: ${st.name || "—"}`;
+      document.getElementById("msRoll").textContent = `: ${st.roll || "—"}`;
+      document.getElementById("msFather").textContent = `: ${st.father || "—"}`;
+      document.getElementById("msAdm").textContent = `: ${st.adm || "—"}`;
+      document.getElementById("msClass").textContent = `: ${st.cls || "—"}`;
+      document.getElementById("msDob").textContent = `: ${st.dob || "—"}`;
+      document.getElementById("msAddress").textContent = `: ${st.addr || "—"}`;
+
+      const thead = document.getElementById("marksTableHead");
+      const tbody = document.getElementById("marksTableBody");
+      const tfoot = document.getElementById("marksTableFoot");
+
+      if (st.isTwoTerm) {
+        // Special 2-Term layout for Yashvi (LKG-B)
+        thead.innerHTML = `
+          <tr class="bg-slate-100 text-[#1e3a8a] font-bold border-b border-slate-300">
+            <th rowspan="2" class="py-2 px-3 text-left border-r border-slate-300">SUBJECT</th>
+            <th colspan="2" class="py-1 px-2 border-r border-slate-300 bg-blue-50/70">1st TERM TEST</th>
+            <th colspan="2" class="py-1 px-2 border-r border-slate-300 bg-amber-50/70">2nd TERM TEST</th>
+            <th colspan="2" class="py-1 px-2 border-r border-slate-300 bg-indigo-50/70">GRAND TOTAL</th>
+            <th rowspan="2" class="py-2 px-2">GRADE</th>
+          </tr>
+          <tr class="bg-slate-50 text-slate-600 text-[11px] font-bold border-b border-slate-300">
+            <th class="py-1 px-2 border-r border-slate-200">MM</th>
+            <th class="py-1 px-2 border-r border-slate-300">Ob.</th>
+            <th class="py-1 px-2 border-r border-slate-200">MM</th>
+            <th class="py-1 px-2 border-r border-slate-300">Ob.</th>
+            <th class="py-1 px-2 border-r border-slate-200">Max</th>
+            <th class="py-1 px-2 border-r border-slate-300">Obt.</th>
+          </tr>
+        `;
+
+        tbody.innerHTML = st.customSubjects.map((subj, i) => {
+          const [t1, t2] = st.marks[i];
+          const subTotal = numVal(t1) + numVal(t2);
+          const grade = calculateGrade(subTotal, 20, false);
+          return `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-1.5 px-3 text-left font-bold text-slate-800 border-r border-slate-200">${subj}</td>
+              <td class="py-1.5 px-2 text-slate-500 border-r border-slate-200">10</td>
+              <td class="py-1.5 px-2 border-r border-slate-300">${formatMarkCell(t1)}</td>
+              <td class="py-1.5 px-2 text-slate-500 border-r border-slate-200">10</td>
+              <td class="py-1.5 px-2 border-r border-slate-300">${formatMarkCell(t2)}</td>
+              <td class="py-1.5 px-2 text-slate-600 font-semibold border-r border-slate-200">20</td>
+              <td class="py-1.5 px-2 font-extrabold text-[#1e3a8a] border-r border-slate-300">${subTotal}</td>
+              <td class="py-1.5 px-2 font-extrabold ${grade === 'D' ? 'text-rose-600' : 'text-emerald-700'}">${grade}</td>
+            </tr>
+          `;
+        }).join("");
+
+        tfoot.innerHTML = `
+          <tr>
+            <td class="py-2 px-3 text-left border-r border-slate-300">TOTAL</td>
+            <td class="py-2 px-2 border-r border-slate-200">60</td>
+            <td class="py-2 px-2 border-r border-slate-300">0</td>
+            <td class="py-2 px-2 border-r border-slate-200">60</td>
+            <td class="py-2 px-2 border-r border-slate-300">0</td>
+            <td class="py-2 px-2 border-r border-slate-200">120</td>
+            <td class="py-2 px-2 border-r border-slate-300">0</td>
+            <td class="py-2 px-2 text-rose-600">D</td>
+          </tr>
+        `;
+      } else {
+        // Standard 3-Term (8 Subjects) Layout
+        thead.innerHTML = `
+          <tr class="bg-slate-100 text-[#1e3a8a] font-bold border-b border-slate-300">
+            <th rowspan="2" class="py-2 px-3 text-left border-r border-slate-300">SUBJECT</th>
+            <th colspan="2" class="py-1 px-2 border-r border-slate-300 bg-blue-50/70">1st TERM TEST</th>
+            <th colspan="2" class="py-1 px-2 border-r border-slate-300 bg-amber-50/70">2nd TERM TEST</th>
+            <th colspan="2" class="py-1 px-2 border-r border-slate-300 bg-emerald-50/70">HALF YEARLY EXAM</th>
+            <th colspan="2" class="py-1 px-2 border-r border-slate-300 bg-indigo-50/70">GRAND TOTAL</th>
+            <th rowspan="2" class="py-2 px-2">GRADE</th>
+          </tr>
+          <tr class="bg-slate-50 text-slate-600 text-[11px] font-bold border-b border-slate-300">
+            <th class="py-1 px-1.5 border-r border-slate-200">MM</th>
+            <th class="py-1 px-1.5 border-r border-slate-300">Ob.</th>
+            <th class="py-1 px-1.5 border-r border-slate-200">MM</th>
+            <th class="py-1 px-1.5 border-r border-slate-300">Ob.</th>
+            <th class="py-1 px-1.5 border-r border-slate-200">MM</th>
+            <th class="py-1 px-1.5 border-r border-slate-300">Ob.</th>
+            <th class="py-1 px-1.5 border-r border-slate-200">Max</th>
+            <th class="py-1 px-1.5 border-r border-slate-300">Obt.</th>
+          </tr>
+        `;
+
+        let sumT1 = 0, sumT2 = 0, sumHY = 0;
+
+        tbody.innerHTML = STANDARD_SUBJECTS.map((subj, idx) => {
+          const [t1, t2, hy] = st.marks[idx];
+          const n1 = numVal(t1);
+          const n2 = numVal(t2);
+          const n3 = numVal(hy);
+          sumT1 += n1;
+          sumT2 += n2;
+          sumHY += n3;
+
+          const rowTotal = n1 + n2 + n3;
+          const isAllAbsent = (t1 === "A" || t1 === "AA") && (t2 === "A" || t2 === "AA") && (hy === "A" || hy === "AA" || hy === "-");
+          const grade = calculateGrade(rowTotal, 90, isAllAbsent);
+
+          let gradeColor = "text-[#1e3a8a]";
+          if (grade === "A+") gradeColor = "text-emerald-700";
+          else if (grade === "A" || grade === "B+") gradeColor = "text-blue-700";
+          else if (grade === "D" || grade === "AB") gradeColor = "text-rose-600";
+
+          return `
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-1.5 px-3 text-left font-bold text-slate-800 border-r border-slate-200">${subj}</td>
+              <td class="py-1.5 px-1.5 text-slate-500 border-r border-slate-200">10</td>
+              <td class="py-1.5 px-1.5 border-r border-slate-300">${formatMarkCell(t1)}</td>
+              <td class="py-1.5 px-1.5 text-slate-500 border-r border-slate-200">10</td>
+              <td class="py-1.5 px-1.5 border-r border-slate-300">${formatMarkCell(t2)}</td>
+              <td class="py-1.5 px-1.5 text-slate-500 border-r border-slate-200">70</td>
+              <td class="py-1.5 px-1.5 border-r border-slate-300">${formatMarkCell(hy)}</td>
+              <td class="py-1.5 px-1.5 text-slate-600 font-semibold border-r border-slate-200">90</td>
+              <td class="py-1.5 px-1.5 font-extrabold text-[#1e3a8a] border-r border-slate-300">${rowTotal}</td>
+              <td class="py-1.5 px-2 font-extrabold ${gradeColor}">${grade}</td>
+            </tr>
+          `;
+        }).join("");
+
+        const overallAllAbsent = st.totalOb === 0 && (st.marks[0][0] === "A" || st.marks[0][0] === "AA");
+        const footerGrade = calculateGrade(st.totalOb, st.totalMM, overallAllAbsent);
+
+        tfoot.innerHTML = `
+          <tr>
+            <td class="py-2 px-3 text-left border-r border-slate-300 uppercase">Grand Total</td>
+            <td class="py-2 px-1.5 border-r border-slate-200">80</td>
+            <td class="py-2 px-1.5 border-r border-slate-300">${sumT1}</td>
+            <td class="py-2 px-1.5 border-r border-slate-200">80</td>
+            <td class="py-2 px-1.5 border-r border-slate-300">${sumT2}</td>
+            <td class="py-2 px-1.5 border-r border-slate-200">560</td>
+            <td class="py-2 px-1.5 border-r border-slate-300">${sumHY}</td>
+            <td class="py-2 px-1.5 border-r border-slate-200">${st.totalMM}</td>
+            <td class="py-2 px-1.5 border-r border-slate-300 text-base">${st.totalOb}</td>
+            <td class="py-2 px-2 ${footerGrade === 'D' || footerGrade === 'AB' ? 'text-rose-600' : 'text-emerald-700'}">${footerGrade}</td>
+          </tr>
+        `;
+      }
+
+      // Result Summary Cards
+      document.getElementById("msTotalMarks").textContent = `${st.totalOb} / ${st.totalMM}`;
+      document.getElementById("msPercentage").textContent = st.pct;
+
+      const overallAllAbsent = st.totalOb === 0 && (st.marks[0][0] === "A" || st.marks[0][0] === "AA");
+      const overallGrade = calculateGrade(st.totalOb, st.totalMM, overallAllAbsent);
+      document.getElementById("msOverallGrade").textContent = overallGrade;
+
+      const resBox = document.getElementById("msResultBox");
+      const resText = document.getElementById("msResult");
+      resText.textContent = st.result.toUpperCase();
+
+      if (st.result.toLowerCase() === "pass") {
+        resBox.className = "rounded-lg border border-emerald-300 bg-emerald-50 p-2";
+        resText.className = "text-sm sm:text-base font-black text-emerald-700 uppercase mt-0.5";
+        document.getElementById("msDiscipline").textContent = "Grade A+";
+      } else {
+        resBox.className = "rounded-lg border border-rose-300 bg-rose-50 p-2";
+        resText.className = "text-sm sm:text-base font-black text-rose-700 uppercase mt-0.5";
+        document.getElementById("msDiscipline").textContent = st.totalOb > 0 ? "Grade A" : "—";
+      }
+
+      document.getElementById("msPerformance").textContent = st.perf;
+    }
+
+    // Event Listeners
+    classFilterEl.addEventListener("change", () => applyFilters());
+    searchInputEl.addEventListener("input", () => applyFilters());
+    clearSearchBtn.addEventListener("click", () => {
+      searchInputEl.value = "";
+      applyFilters();
+    });
+
+    studentSelectEl.addEventListener("change", (e) => {
+      const idx = parseInt(e.target.value, 10);
+      if (!isNaN(idx) && filteredStudents[idx]) {
+        currentIndex = idx;
+        renderMarksheet(filteredStudents[currentIndex]);
+      }
+    });
+
+    prevStudentBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        studentSelectEl.value = currentIndex;
+        renderMarksheet(filteredStudents[currentIndex]);
+      }
+    });
+
+    nextStudentBtn.addEventListener("click", () => {
+      if (currentIndex < filteredStudents.length - 1) {
+        currentIndex++;
+        studentSelectEl.value = currentIndex;
+        renderMarksheet(filteredStudents[currentIndex]);
+      }
+    });
+
+    // Keyboard Left/Right Arrow Navigation (when not typing in search input)
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement === searchInputEl) return;
+      if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        studentSelectEl.value = currentIndex;
+        renderMarksheet(filteredStudents[currentIndex]);
+      } else if (e.key === "ArrowRight" && currentIndex < filteredStudents.length - 1) {
+        currentIndex++;
+        studentSelectEl.value = currentIndex;
+        renderMarksheet(filteredStudents[currentIndex]);
+      }
+    });
+
+    // Initialize Portal
+    window.addEventListener("DOMContentLoaded", () => {
+      const passCount = STUDENTS_DATA.filter(s => s.result.toLowerCase() === "pass").length;
+      const failCount = STUDENTS_DATA.length - passCount;
+      document.getElementById("statTotal").textContent = STUDENTS_DATA.length;
+      document.getElementById("statPass").textContent = passCount;
+      document.getElementById("statFail").textContent = failCount;
+
+      renderToppers();
+      applyFilters();
+    });
+  </script>
+</body>
+</html>
