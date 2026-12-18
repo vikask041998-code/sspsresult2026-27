@@ -87,8 +87,20 @@
         </div>
       </div>
 
-      <!-- Quick Action Print Button -->
-      <div class="flex items-center gap-2.5">
+      <!-- Quick Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <a
+          href="https://vikask041998-code.github.io/sspsresult2026-27allclasses/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 text-sm cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          All Classes Result
+        </a>
+
         <button
           onclick="window.print()"
           class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 text-sm cursor-pointer"
@@ -104,6 +116,29 @@
 
   <!-- Main Portal Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 print-container">
+
+    <!-- New Link Banner for Other Classes (Hidden on Print) -->
+    <section class="no-print mb-5 bg-gradient-to-r from-emerald-50 via-white to-blue-50 border-2 border-emerald-200 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-center sm:text-left">
+        <span class="inline-block bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">
+          New Result Link Added
+        </span>
+        <h2 class="text-sm sm:text-base font-extrabold text-[#1e3a8a]">
+          Baaki Sabhi Classes ka Result Dekhein (Session 2026-27)
+        </h2>
+        <p class="text-xs text-slate-600 mt-0.5">
+          Neeche Nursery, LKG & UKG ke 101 students ka result diya gaya hai. Anya sabhi classes ke results ke liye samne diye button par click karein.
+        </p>
+      </div>
+      <a
+        href="https://vikask041998-code.github.io/sspsresult2026-27allclasses/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex-shrink-0 bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 text-xs sm:text-sm"
+      >
+        Open All Classes Portal →
+      </a>
+    </section>
 
     <!-- Dashboard Stats & Class Toppers Strip (Hidden on Print) -->
     <section class="no-print mb-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -456,16 +491,6 @@
   <!-- COMPLETE EMBEDDED DATASET (ALL 101 STUDENTS) & PORTAL LOGIC           -->
   <!-- ===================================================================== -->
   <script>
-    /**
-     * Complete dataset of all 101 students from:
-     * 1. LKG-A & LKG-B (43 students)
-     * 2. Nursery - A (24 students)
-     * 3. UKG - A (34 students)
-     *
-     * Subject order for standard 8-subject format:
-     * [HINDI, HINDI ORAL, ENGLISH, ACTIVITIES, SUPW & DRAWING, ENGLISH ORAL, MATH ORAL, MATHS]
-     * Each subject entry: [Term1_Ob, Term2_Ob, HalfYearly_Ob]
-     */
     const STANDARD_SUBJECTS = [
       "HINDI",
       "HINDI ORAL",
@@ -1445,6 +1470,3 @@
   </script>
 </body>
 </html>
-<a href="https://vikask041998-code.github.io/sspsresult2026-27allclasses/" target="_blank" style="display:inline-block; padding:10px 20px; background:#007bff; color:#fff; text-decoration:none; border-radius:5px; margin:5px;">
-  Class / Student Result Dekhein
-</a>
